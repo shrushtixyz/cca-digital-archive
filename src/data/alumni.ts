@@ -1,0 +1,242 @@
+export interface AlumniClass {
+  year: number;
+  showTitle: string;
+  showDetails?: string;
+  venue?: string;
+  names: string[];
+}
+
+export interface AlumniProfile {
+  photo?: string;
+  linkedin?: string;
+  website?: string;
+}
+
+/** Optional photo and links, keyed by the exact name used in a class list */
+export const alumniProfiles: Record<string, AlumniProfile> = {
+  "Angelina Cao": {
+    photo: "/alumni/angelina-cao.png",
+    linkedin: "https://www.linkedin.com/in/angelinacao/",
+    website: "https://angelinacao.com/",
+  },
+  "Helen Chen": {
+    photo: "/alumni/helen-chen.png",
+    linkedin: "https://www.linkedin.com/in/helen-chen-786596326/",
+  },
+  "Angel Hagen (Yaya)": {
+    photo: "/alumni/angel-hagen.jpg",
+    linkedin: "https://www.linkedin.com/in/angelhagen/",
+    website: "https://angelhagen.me/",
+  },
+  "Shrushti Chavan": {
+    photo: "/alumni/shrushti-chavan.jpg",
+    linkedin: "https://www.linkedin.com/in/shrushtichavan/",
+    website: "https://www.shrushti.xyz",
+  },
+  "Tiffany Chau": {
+    photo: "/alumni/tiffany-chau.jpg",
+    linkedin: "https://www.linkedin.com/in/tiffany-chau-227759283/",
+  },
+  "Sarah Ellzey": {
+    photo: "/alumni/sarah-ellzey.jpg",
+    linkedin: "https://www.linkedin.com/in/sarahellzey/",
+  },
+  "Abigail Smith": {
+    photo: "/alumni/abigail-smith.jpg",
+    linkedin: "https://www.linkedin.com/in/abigail-smith-05834235b/",
+  },
+  "Arianne Omila": {
+    photo: "/alumni/arianne-omila.jpg",
+    linkedin: "https://www.linkedin.com/in/arianne-omila/",
+  },
+  "Joyce Li": {
+    photo: "/alumni/joyce-li.jpg",
+    linkedin: "https://www.linkedin.com/in/joyce-li-4a2114363/",
+  },
+  "Suri Li": {
+    photo: "/alumni/suri-li.jpg",
+    linkedin: "https://www.linkedin.com/in/suri-li-b91651354/",
+  },
+  "Emily Shi": {
+    photo: "/alumni/emily-shi.jpg",
+    linkedin: "https://www.linkedin.com/in/jianing-shi-95b1bb390/",
+  },
+  "Abed Darwazeh": {
+    photo: "/alumni/abed-darwazeh.jpg",
+    linkedin: "https://www.linkedin.com/in/abedd/",
+    website: "https://www.abed.space",
+  },
+  "Niyah Sahar": {
+    photo: "/alumni/niyah-sahar.jpg",
+    linkedin: "https://www.linkedin.com/in/niyahsahar/",
+  },
+  "Anannyaa Kapur": {
+    photo: "/alumni/anannyaa-kapur.jpg",
+    linkedin: "https://www.linkedin.com/in/anannyaakapur/",
+    website: "https://anannyaakapur.com/",
+  },
+  "Kamya Shah": {
+    photo: "/alumni/kamya-shah.jpg",
+    linkedin: "https://www.linkedin.com/in/kamya--shah/",
+  },
+  "Cherubin Vanjinath Va Sr (double major)": {
+    photo: "/alumni/cherubin-vanjinath.jpg",
+    linkedin: "https://www.linkedin.com/in/cherubin-vanjinath-cofounder-doctortowels/",
+  },
+  "Ruihan Wang": {
+    photo: "/alumni/ruihan-wang.jpg",
+    linkedin: "https://www.linkedin.com/in/ruihan-wang-357991278/",
+    website: "https://www.ruihanwang.com/",
+  },
+};
+
+export const alumniClasses: AlumniClass[] = [
+  {
+    year: 2027,
+    showTitle: "Class of 2027",
+    names: [
+      "Angelina Cao",
+      "Tiffany Chau",
+      "Shrushti Chavan",
+      "Chenghao Chen",
+      "Helen Chen",
+      "Sarah Ellzey",
+      "Jingyuan Gao",
+      "Angel Hagen (Yaya)",
+      "Rhea Haley",
+      "Egie Kwon",
+      "Joyce Li",
+      "Suri Li",
+      "Shiqi Liu",
+      "Xiang Li",
+      "Arianne Omila",
+      "Emily Shi",
+      "Abigail Smith",
+      "Olivia Stenerson",
+      "Zihui Wang",
+      "Zhou Yi",
+      "Yaoyang Zhang",
+      "JunYi Zhu",
+    ],
+  },
+  {
+    year: 2026,
+    showTitle: "Class of 2026",
+    names: [
+      "Chao Chen",
+      "Kuan Ju Chen",
+      "Yijie Ding",
+      "Micky Fang",
+      "Jia Jia",
+      "Luna Jiang",
+      "Radhika Kothari",
+      "Shuoning Liang",
+      "Tzuyin Lin",
+      "Zhongxin Liu",
+      "Wise Liu",
+      "Janette Aleksandra Olmiala",
+      "Tanisha Rana",
+      "Kamya Shah",
+      "Xuanxuan Shangguan",
+      "Cherubin Vanjinath Va Sr (double major)",
+      "Yansong Teng",
+      "Tiana (Shuyuan) Tian",
+      "Ruihan Wang",
+      "Xingmin Weng",
+      "Jiayi Xie",
+      "Yujie Yin",
+      "Xiaorui Zhan",
+      "Han Zhang",
+      "Ziqi Zhang",
+      "Dave Zheng",
+    ],
+  },
+  {
+    year: 2025,
+    showTitle: "Class of 2025",
+    names: [
+      "Annie",
+      "Akira",
+      "Elaine",
+      "Merma",
+      "Doris",
+      "Raul",
+      "Kya",
+      "Vrushti",
+      "Purva",
+      "Hannah",
+      "Anannyaa Kapur",
+      "Abed Darwazeh",
+      "Iccha",
+      "Niyah Sahar",
+      "Sanjhal",
+      "Evette",
+      "Riya",
+      "Andrew",
+      "Vivian",
+      "Tonghe",
+      "Ruhie",
+    ],
+  },
+  {
+    year: 2023,
+    showTitle: "Class of 2023",
+    names: [
+      "Amaris Gil",
+      "Amruta Bhavsar (Ruth)",
+      "Anh Truong",
+      "Brian Zhao",
+      "Bruce Hsiao",
+      "Chloe Chen",
+      "DeeDee Kwon",
+      "Emily Tseng",
+      "Evan Tang",
+      "Gina Park",
+      "Jasmine Sun",
+      "Jonathan (Jonah) Rabago",
+      "John Cho",
+      "Jun Jie Li",
+      "Kumari Pacheco",
+      "Mita Elan",
+      "Noah Ahrens",
+      "Qi Luo",
+      "Rebecca Lin",
+      "Shoshana Tai",
+      "Shuyun Chen",
+      "Sung Yuan Wang",
+      "Vincent Chen",
+      "Yongming Peng (Peter)",
+      "Youngrok Lee",
+      "Zijie Zhou",
+    ],
+  },
+  {
+    year: 2022,
+    showTitle: "Class of 2022",
+    names: [
+      "Ainsley Carter",
+      "Amanda Liu",
+      "Betty Deng",
+      "Becca Zheng",
+      "Corey Rossi",
+      "Dewen Zhang",
+      "Emily Traub",
+      "Elena Wang",
+      "Jiyeon Park",
+      "Karen Zhang",
+      "Kathy Jiang",
+      "Letian Jiang",
+      "Min Ji Kim",
+      "Mengyao Xiu",
+      "Modi Zhao",
+      "Ning Jia",
+      "Phil Joo",
+      "Ryan Kilmer",
+      "Scenery Dong",
+      "Stella Sun",
+      "Weidi Qi",
+      "Yi Xie",
+      "Zoe He",
+    ],
+  },
+];
