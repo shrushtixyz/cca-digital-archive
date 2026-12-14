@@ -632,6 +632,20 @@ img {
   gap: 1rem;
 }
 
+.note-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.note-status {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #b3261e;
+}
+
 .note-swatches {
   display: flex;
   gap: 0.6rem;

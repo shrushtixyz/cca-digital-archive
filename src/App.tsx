@@ -11,6 +11,7 @@ import { alumniClasses, alumniProfiles } from "./data/alumni";
 import { PatternArt } from "./components/PatternArt";
 import PixelGradient from "./components/PixelGradient";
 import { noteColors, stickyNotes, type StickyNote } from "./data/notes";
+import { fetchNotes, postNote } from "./lib/notesApi";
 
 type View = "home" | "gallery" | "alumni" | "notes" | "contribute";
 
@@ -35,7 +36,15 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [localEntries, setLocalEntries] = useState<ArchiveEntry[]>([]);
-  const [localNotes, setLocalNotes] = useState<StickyNote[]>([]);
+  const [savedNotes, setSavedNotes] = useState<StickyNote[]>([]);
+  const [noteStatus, setNoteStatus] = useState<"idle" | "saving" | "error" | "wait">("idle");
+
+  useEffect(() => {
+    if (view !== "notes") return;
+    fetchNotes()
+      .then(setSavedNotes)
+      .catch(() => {});
+  }, [view]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -152,25 +161,32 @@ export default function App() {
     e.currentTarget.reset();
   }
 
-  function handleNote(e: React.FormEvent<HTMLFormElement>) {
+  async function handleNote(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const to = String(data.get("to") || "").trim();
-    const message = String(data.get("message") || "").trim();
+    if (data.get("website")) return; // honeypot for bots
+    const to = String(data.get("to") || "").trim().slice(0, 80);
+    const message = String(data.get("message") || "").trim().slice(0, 600);
     if (!to || !message) return;
-    const from = String(data.get("from") || "").trim() || undefined;
+    const last = Number(localStorage.getItem("lastNoteAt") || 0);
+    if (Date.now() - last < 20000) {
+      setNoteStatus("wait");
+      return;
+    }
+    const from = String(data.get("from") || "").trim().slice(0, 80) || undefined;
     const color = String(data.get("color") || noteColors[0].value);
-    const note: StickyNote = {
-      id: `local-note-${Date.now()}`,
-      to,
-      message,
-      from,
-      color,
-      rot: Math.round((Math.random() * 5 - 2.5) * 10) / 10,
-    };
-    setLocalNotes((prev) => [note, ...prev]);
-    form.reset();
+    const rot = Math.round((Math.random() * 5 - 2.5) * 10) / 10;
+    setNoteStatus("saving");
+    try {
+      const saved = await postNote({ to, message, from, color, rot });
+      localStorage.setItem("lastNoteAt", String(Date.now()));
+      setSavedNotes((prev) => [saved, ...prev]);
+      setNoteStatus("idle");
+      form.reset();
+    } catch {
+      setNoteStatus("error");
+    }
   }
 
   return (
@@ -614,7 +630,7 @@ export default function App() {
           </div>
 
           <div className="notes-wall">
-            {[...localNotes, ...stickyNotes].map((note) => (
+            {[...savedNotes, ...stickyNotes].map((note) => (
               <article
                 key={note.id}
                 className="sticky-note"
@@ -654,6 +670,23 @@ export default function App() {
                 required
               />
             </label>
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="note-honeypot"
+            />
+            {noteStatus === "error" && (
+              <p className="note-status">
+                Something went wrong and your note wasn’t saved. Please try again.
+              </p>
+            )}
+            {noteStatus === "wait" && (
+              <p className="note-status">
+                One moment, you can post another note in a few seconds.
+              </p>
+            )}
             <div className="note-form-foot">
               <div className="note-swatches" role="radiogroup" aria-label="Note color">
                 {noteColors.map((c, i) => (
@@ -668,8 +701,12 @@ export default function App() {
                   </label>
                 ))}
               </div>
-              <button type="submit" className="btn btn-primary">
-                Stick it on the wall
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={noteStatus === "saving"}
+              >
+                {noteStatus === "saving" ? "Sticking..." : "Stick it on the wall"}
               </button>
             </div>
           </form>
