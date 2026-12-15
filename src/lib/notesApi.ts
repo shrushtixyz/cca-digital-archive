@@ -12,7 +12,6 @@ const KEY =
 const ENDPOINT = `${URL}/rest/v1/sticky_notes`;
 const headers = {
   apikey: KEY,
-  Authorization: `Bearer ${KEY}`,
   "Content-Type": "application/json",
 };
 
