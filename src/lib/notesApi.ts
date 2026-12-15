@@ -1,17 +1,18 @@
 import type { StickyNote } from "../data/notes";
 
-// The publishable key is designed to be public. Row level security in
+// The anon key is designed to be public. Row level security in
 // supabase/notes.sql limits what visitors can do (read and add notes only).
 const URL =
   import.meta.env.VITE_SUPABASE_URL ??
   "https://hewrgveebqonvjmbembb.supabase.co";
 const KEY =
   import.meta.env.VITE_SUPABASE_KEY ??
-  "sb_publishable_sF7PLLWna4jaLp4cnllwoA_zhhlapzi";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhld3JndmVlYnFvbnZqbWJlbWJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyOTAwMTUsImV4cCI6MjExMjg2NjAxNX0.o1VpE0-vFOo5Rc2_WQj_zjz9_PThgcQd_Lq1ESiopM4";
 
 const ENDPOINT = `${URL}/rest/v1/sticky_notes`;
 const headers = {
   apikey: KEY,
+  Authorization: `Bearer ${KEY}`,
   "Content-Type": "application/json",
 };
 
